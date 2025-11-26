@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:campusasset.ViewModels"
+             x:Class="campusasset.Views.ReportAssetPage"
+             x:DataType="viewmodels:ReportAssetViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+            
+            <!-- Header -->
+            <Grid ColumnDefinitions="Auto,*" Margin="0,10,0,10">
+                <ImageButton Grid.Column="0"
+                             Source="icon_back.png"
+                             WidthRequest="24"
+                             HeightRequest="24"
+                             HorizontalOptions="Start"
+                             VerticalOptions="Center"
+                             Clicked="OnBackClicked">
+                    <ImageButton.Source>
+                        <FontImageSource Glyph="&#x2190;" FontFamily="OpenSansRegular" Color="{StaticResource Black}" Size="24" />
+                    </ImageButton.Source>
+                </ImageButton>
+                <Label Grid.Column="1"
+                       Text="Report Asset Issue"
+                       FontFamily="OpenSansSemibold"
+                       FontSize="18"
+                       TextColor="{StaticResource Black}"
+                       VerticalOptions="Center"
+                       Margin="15,0,0,0" />
+            </Grid>
+
+            <!-- Asset Information Card -->
+            <Border BackgroundColor="{StaticResource White}"
+                    Stroke="{StaticResource Gray200}"
+                    StrokeThickness="1"
+                    Padding="20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Asset Information"
+                           FontFamily="OpenSansSemibold"
+                           FontSize="16"
+                           TextColor="{StaticResource Black}" />
+
+                    <!-- Asset Name -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Asset Name"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="14"
+                               TextColor="{StaticResource Black}" />
+                        <Border BackgroundColor="{StaticResource Gray100}"
+                                StrokeThickness="0"
+                                Padding="10,0"
+                                HeightRequest="45">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Entry Text="{Binding AssetName}"
+                                   Placeholder="e.g., Classroom Chair, Computer Monitor"
+                                   PlaceholderColor="{StaticResource TextHint}"
+                                   TextColor="{StaticResource Black}"
+                                   FontSize="14"
+                                   VerticalOptions="Center" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Asset Type -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Asset Type"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="14"
+                               TextColor="{StaticResource Black}" />
+                        <Border BackgroundColor="{StaticResource Gray100}"
+                                StrokeThickness="0"
+                                Padding="10,0"
+                                HeightRequest="45">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Picker ItemsSource="{Binding AssetTypes}"
+                                    SelectedItem="{Binding AssetType}"
+                                    TextColor="{StaticResource Black}"
+                                    FontSize="14"
+                                    Title="Select Type"
+                                    VerticalOptions="Center" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Problem Description -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Problem Description"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="14"
+                               TextColor="{StaticResource Black}" />
+                        <Border BackgroundColor="{StaticResource Gray100}"
+                                StrokeThickness="0"
+                                Padding="10"
+                                HeightRequest="100">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Editor Text="{Binding ProblemDescription}"
+                                    Placeholder="Describe the issue in detail..."
+                                    PlaceholderColor="{StaticResource TextHint}"
+                                    TextColor="{StaticResource Black}"
+                                    FontSize="14"
+                                    AutoSize="TextChanges" />
+                        </Border>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Location Card -->
+            <Border BackgroundColor="{StaticResource White}"
+                    Stroke="{StaticResource Gray200}"
+                    StrokeThickness="1"
+                    Padding="20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Location"
+                           FontFamily="OpenSansSemibold"
+                           FontSize="16"
+                           TextColor="{StaticResource Black}" />
+
+                    <!-- Room/Building Number -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Room/Building Number"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="14"
+                               TextColor="{StaticResource Black}" />
+                        <Border BackgroundColor="{StaticResource Gray100}"
+                                StrokeThickness="0"
+                                Padding="10,0"
+                                HeightRequest="45">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Entry Text="{Binding RoomBuilding}"
+                                   Placeholder="R801, Block 8"
+                                   PlaceholderColor="{StaticResource TextHint}"
+                                   TextColor="{StaticResource Black}"
+                                   FontSize="14"
+                                   VerticalOptions="Center" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- GPS Location -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="GPS Location"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="14"
+                               TextColor="{StaticResource Black}" />
+                        
+                        <!-- Hidden Entry for coordinates, visible only if needed for debugging or if user wants to see it -->
+                        <Entry Text="{Binding GpsLocation}"
+                               IsReadOnly="True"
+                               TextColor="{StaticResource TextSecondary}"
+                               FontSize="12"
+                               IsVisible="{Binding GpsLocation, Converter={StaticResource StringNotEmptyConverter}}" />
+
+                        <Button Text="Capture Current Location"
+                                BackgroundColor="{StaticResource PrimaryOrange}"
+                                TextColor="{StaticResource White}"
+                                FontFamily="OpenSansSemibold"
+                                FontSize="14"
+                                CornerRadius="8"
+                                HeightRequest="45"
+                                Command="{Binding CaptureCurrentLocationCommand}">
+                            <Button.ImageSource>
+                                <FontImageSource Glyph="📍" FontFamily="OpenSansRegular" Color="{StaticResource White}" Size="18" />
+                            </Button.ImageSource>
+                        </Button>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Media Card -->
+            <Border BackgroundColor="{StaticResource White}"
+                    Stroke="{StaticResource Gray200}"
+                    StrokeThickness="1"
+                    Padding="20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Media (Photos/Videos)"
+                           FontFamily="OpenSansSemibold"
+                           FontSize="16"
+                           TextColor="{StaticResource Black}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                        <!-- Add Photo -->
+                        <Button Grid.Column="0"
+                                Text="Add Photo"
+                                BackgroundColor="{StaticResource White}"
+                                TextColor="{StaticResource Black}"
+                                BorderColor="{StaticResource Gray300}"
+                                BorderWidth="1"
+                                CornerRadius="8"
+                                HeightRequest="45"
+                                FontSize="12"
+                                Command="{Binding AddPhotoCommand}">
+                            <Button.ImageSource>
+                                <FontImageSource Glyph="📷" FontFamily="OpenSansRegular" Color="{StaticResource Black}" Size="18" />
+                            </Button.ImageSource>
+                        </Button>
+
+                        <!-- Add Video -->
+                        <Button Grid.Column="1"
+                                Text="Add Video"
+                                BackgroundColor="{StaticResource White}"
+                                TextColor="{StaticResource Black}"
+                                BorderColor="{StaticResource Gray300}"
+                                BorderWidth="1"
+                                CornerRadius="8"
+                                HeightRequest="45"
+                                FontSize="12"
+                                Command="{Binding AddVideoCommand}">
+                            <Button.ImageSource>
+                                <FontImageSource Glyph="🎥" FontFamily="OpenSansRegular" Color="{StaticResource Black}" Size="18" />
+                            </Button.ImageSource>
+                        </Button>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Submit Button -->
+            <Button Text="Submit Report"
+                    BackgroundColor="{StaticResource PrimaryOrange}"
+                    TextColor="{StaticResource White}"
+                    FontFamily="OpenSansSemibold"
+                    FontSize="16"
+                    CornerRadius="8"
+                    HeightRequest="50"
+                    Command="{Binding SubmitReportCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
+                    Margin="0,10,0,20" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

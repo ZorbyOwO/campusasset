@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:campusasset.ViewModels"
+             xmlns:models="clr-namespace:campusasset.Models"
+             x:Class="campusasset.Views.ViewMyReportsPage"
+             x:DataType="viewmodels:ViewMyReportsViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <Grid RowDefinitions="Auto,*">
+        
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Padding="20" Spacing="15" BackgroundColor="{StaticResource White}">
+            <!-- Back Button -->
+            <Label Text="← My Reports"
+                   FontFamily="OpenSansRegular"
+                   FontSize="14"
+                   TextColor="{StaticResource Black}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <!-- Stats Cards -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <!-- Pending -->
+                <Border Grid.Column="0"
+                        Stroke="{StaticResource Gray200}"
+                        StrokeThickness="1"
+                        Padding="5,10"
+                        BackgroundColor="{StaticResource White}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="{Binding PendingCount}"
+                               FontSize="18"
+                               TextColor="{StaticResource StatusPending}"
+                               HorizontalOptions="Center" />
+                        <Label Text="Pending"
+                               FontSize="10"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- In Progress -->
+                <Border Grid.Column="1"
+                        Stroke="{StaticResource Gray200}"
+                        StrokeThickness="1"
+                        Padding="5,10"
+                        BackgroundColor="{StaticResource White}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="{Binding InProgressCount}"
+                               FontSize="18"
+                               TextColor="{StaticResource StatusInProgress}"
+                               HorizontalOptions="Center" />
+                        <Label Text="In Progress"
+                               FontSize="10"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Completed -->
+                <Border Grid.Column="2"
+                        Stroke="{StaticResource Gray200}"
+                        StrokeThickness="1"
+                        Padding="5,10"
+                        BackgroundColor="{StaticResource White}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="{Binding CompletedCount}"
+                               FontSize="18"
+                               TextColor="{StaticResource StatusCompleted}"
+                               HorizontalOptions="Center" />
+                        <Label Text="Completed"
+                               FontSize="10"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Reports List -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="15" Padding="20">
+                
+                <CollectionView ItemsSource="{Binding Reports}"
+                                SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Report">
+                            <Border BackgroundColor="{StaticResource White}"
+                                    Stroke="Transparent"
+                                    Padding="15"
+                                    Margin="0,0,0,15">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="12" />
+                                </Border.StrokeShape>
+                                <Border.Shadow>
+                                    <Shadow Brush="{StaticResource Gray400}"
+                                            Offset="0,2"
+                                            Radius="8"
+                                            Opacity="0.1" />
+                                </Border.Shadow>
+                                
+                                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="8">
+                                    
+                                    <!-- Asset Name and Status Badge -->
+                                    <Label Grid.Row="0" Grid.Column="0"
+                                           Text="{Binding AssetName}"
+                                           FontFamily="OpenSansSemibold"
+                                           FontSize="16"
+                                           TextColor="{StaticResource Black}" />
+                                    
+                                    <Border Grid.Row="0" Grid.Column="1"
+                                            Padding="8,4"
+                                            VerticalOptions="Start">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="4" />
+                                        </Border.StrokeShape>
+                                        <Border.BackgroundColor>
+                                            <Binding Path="Status" Converter="{StaticResource StatusToColorConverter}" />
+                                        </Border.BackgroundColor>
+                                        <Label FontFamily="OpenSansSemibold"
+                                               FontSize="10"
+                                               TextColor="{StaticResource Black}"
+                                               HorizontalTextAlignment="Center">
+                                            <Label.Text>
+                                                <Binding Path="Status" Converter="{StaticResource StatusToTextConverter}" />
+                                            </Label.Text>
+                                        </Label>
+                                    </Border>
+
+                                    <!-- Asset Type -->
+                                    <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                           Text="{Binding AssetType}"
+                                           FontFamily="OpenSansRegular"
+                                           FontSize="12"
+                                           TextColor="{StaticResource TextSecondary}" />
+
+                                    <!-- Description -->
+                                    <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                           Text="{Binding Description}"
+                                           FontFamily="OpenSansRegular"
+                                           FontSize="14"
+                                           TextColor="{StaticResource Black}"
+                                           LineBreakMode="TailTruncation"
+                                           MaxLines="2" />
+
+                                    <!-- Location -->
+                                    <HorizontalStackLayout Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Spacing="5">
+                                        <Label Text="📍"
+                                               FontSize="12"
+                                               VerticalOptions="Center" />
+                                        <Label Text="{Binding Location}"
+                                               FontFamily="OpenSansRegular"
+                                               FontSize="12"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+
+                                    <!-- Date and Time -->
+                                    <HorizontalStackLayout Grid.Row="4" Grid.Column="0" Spacing="15">
+                                        <HorizontalStackLayout Spacing="5">
+                                            <Label Text="📅"
+                                                   FontSize="12"
+                                                   VerticalOptions="Center" />
+                                            <Label Text="{Binding ReportedDate, StringFormat='{0:MMM d, yyyy}'}"
+                                                   FontFamily="OpenSansRegular"
+                                                   FontSize="12"
+                                                   TextColor="{StaticResource TextSecondary}"
+                                                   VerticalOptions="Center" />
+                                        </HorizontalStackLayout>
+                                        
+                                        <HorizontalStackLayout Spacing="5">
+                                            <Label Text="🕐"
+                                                   FontSize="12"
+                                                   VerticalOptions="Center" />
+                                            <Label Text="{Binding ReportedDate, StringFormat='{0:h:mm tt}'}"
+                                                   FontFamily="OpenSansRegular"
+                                                   FontSize="12"
+                                                   TextColor="{StaticResource TextSecondary}"
+                                                   VerticalOptions="Center" />
+                                        </HorizontalStackLayout>
+                                    </HorizontalStackLayout>
+
+                                    <!-- Thumbnail Image (if exists) -->
+                                    <Image Grid.Row="4" Grid.Column="1"
+                                           Source="{Binding ImagePath}"
+                                           WidthRequest="50"
+                                           HeightRequest="50"
+                                           Aspect="AspectFill"
+                                           IsVisible="{Binding ImagePath, Converter={StaticResource StringNotEmptyConverter}}">
+                                        <Image.Clip>
+                                            <RoundRectangleGeometry CornerRadius="8" Rect="0,0,50,50" />
+                                        </Image.Clip>
+                                    </Image>
+
+                                </Grid>
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ViewMyReportsViewModel}}, Path=ViewReportDetailsCommand}"
+                                                          CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    
+                    <CollectionView.EmptyView>
+                        <VerticalStackLayout Spacing="10" Padding="40" HorizontalOptions="Center" VerticalOptions="Center">
+                            <Label Text="📋"
+                                   FontSize="48"
+                                   HorizontalOptions="Center" />
+                            <Label Text="No reports yet"
+                                   FontFamily="OpenSansSemibold"
+                                   FontSize="16"
+                                   TextColor="{StaticResource Black}"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Your submitted reports will appear here"
+                                   FontFamily="OpenSansRegular"
+                                   FontSize="14"
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </CollectionView.EmptyView>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,321 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:campusasset.ViewModels"
+             xmlns:models="clr-namespace:campusasset.Models"
+             x:Class="campusasset.MainPage"
+             x:DataType="viewmodels:MainPageViewModel"
+             BackgroundColor="{StaticResource White}"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+            
+            <!-- Header -->
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                <!-- User Initial Circle -->
+                <Border Grid.Column="0"
+                        WidthRequest="50"
+                        HeightRequest="50"
+                        StrokeShape="RoundRectangle 25"
+                        BackgroundColor="{StaticResource PrimaryOrange}"
+                        StrokeThickness="0">
+                    <Label Text="{Binding UserInitial}"
+                           TextColor="{StaticResource White}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+                
+                <!-- Welcome Text -->
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                    <Label Text="Welcome back"
+                           FontSize="12"
+                           TextColor="{StaticResource TextSecondary}" />
+                    <Label Text="{Binding UserName}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Black}" />
+                </VerticalStackLayout>
+                
+                <!-- Logout Icon -->
+                <ImageButton Grid.Column="2"
+                             Source="dotnet_bot.png" 
+                             WidthRequest="24"
+                             HeightRequest="24"
+                             Command="{Binding SignOutCommand}"
+                             HorizontalOptions="End">
+                    <!-- Note: Using dotnet_bot as placeholder for logout icon if not available. 
+                         Ideally should be a proper logout icon. -->
+                </ImageButton>
+            </Grid>
+
+            <!-- Admin Access Banner -->
+            <Border BackgroundColor="{StaticResource LightPeach}"
+                    Stroke="{StaticResource PrimaryOrange}"
+                    StrokeThickness="1"
+                    Padding="15,10"
+                    IsVisible="{Binding IsAdmin}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="🛡️" VerticalOptions="Center" />
+                    <Label Text="Admin Access"
+                           TextColor="{StaticResource PrimaryOrange}"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Stats Cards -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <!-- Pending -->
+                <Border Grid.Column="0"
+                        Stroke="{StaticResource Gray200}"
+                        StrokeThickness="1"
+                        Padding="10,15"
+                        BackgroundColor="{StaticResource White}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                        <Label Text="{Binding PendingCount}"
+                               FontSize="24"
+                               TextColor="{StaticResource StatusPending}"
+                               HorizontalOptions="Center" />
+                        <Label Text="Pending"
+                               FontSize="12"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- In Progress -->
+                <Border Grid.Column="1"
+                        Stroke="{StaticResource Gray200}"
+                        StrokeThickness="1"
+                        Padding="10,15"
+                        BackgroundColor="{StaticResource White}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                        <Label Text="{Binding InProgressCount}"
+                               FontSize="24"
+                               TextColor="{StaticResource StatusInProgress}"
+                               HorizontalOptions="Center" />
+                        <Label Text="In Progress"
+                               FontSize="12"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Completed -->
+                <Border Grid.Column="2"
+                        Stroke="{StaticResource Gray200}"
+                        StrokeThickness="1"
+                        Padding="10,15"
+                        BackgroundColor="{StaticResource White}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                        <Label Text="{Binding CompletedCount}"
+                               FontSize="24"
+                               TextColor="{StaticResource StatusCompleted}"
+                               HorizontalOptions="Center" />
+                        <Label Text="Completed"
+                               FontSize="12"
+                               TextColor="{StaticResource TextSecondary}"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Quick Actions -->
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Quick Actions"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Black}" />
+
+                <!-- Report New Issue -->
+                <Border Stroke="{StaticResource Gray200}"
+                        StrokeThickness="1"
+                        Padding="15"
+                        BackgroundColor="{StaticResource White}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToReportAssetCommand}" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                        <Border Grid.Column="0"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                BackgroundColor="{StaticResource PrimaryOrange}"
+                                StrokeShape="RoundRectangle 12"
+                                StrokeThickness="0">
+                            <Label Text="+"
+                                   TextColor="{StaticResource White}"
+                                   FontSize="24"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Report New Issue"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Black}" />
+                            <Label Text="Submit a maintenance request"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="24"
+                               TextColor="{StaticResource TextSecondary}"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <!-- View My Reports -->
+                <Border Stroke="{StaticResource Gray200}"
+                        StrokeThickness="1"
+                        Padding="15"
+                        BackgroundColor="{StaticResource White}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToMyReportsCommand}" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                        <Border Grid.Column="0"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                BackgroundColor="{StaticResource PrimaryOrange}"
+                                StrokeShape="RoundRectangle 12"
+                                StrokeThickness="0">
+                            <Label Text="📄"
+                                   TextColor="{StaticResource White}"
+                                   FontSize="20"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="View My Reports"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Black}" />
+                            <Label Text="Track your submitted reports"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="24"
+                               TextColor="{StaticResource TextSecondary}"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <!-- Admin Dashboard (Visible only if Admin) -->
+                <Border Stroke="{StaticResource PrimaryOrange}"
+                        StrokeThickness="1"
+                        Padding="15"
+                        BackgroundColor="{StaticResource LightPeach}"
+                        IsVisible="{Binding IsAdmin}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToAdminDashboardCommand}" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                        <Border Grid.Column="0"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                BackgroundColor="{StaticResource White}"
+                                StrokeShape="RoundRectangle 12"
+                                StrokeThickness="0">
+                            <Label Text="🛡️"
+                                   TextColor="{StaticResource PrimaryOrange}"
+                                   FontSize="20"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="Admin Dashboard"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Black}" />
+                            <Label Text="Manage all maintenance reports"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2"
+                               Text="›"
+                               FontSize="24"
+                               TextColor="{StaticResource TextSecondary}"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Recent Activity -->
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Recent Activity"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Black}" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding RecentActivity}"
+                                     Spacing="10">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:Report">
+                            <Border Stroke="{StaticResource Gray200}"
+                                    StrokeThickness="1"
+                                    Padding="15"
+                                    BackgroundColor="{StaticResource White}">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="12" />
+                                </Border.StrokeShape>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label Text="{Binding AssetName}"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource Black}" />
+                                        <Label Text="{Binding ReportedDate, StringFormat='{0:MMM d}'}"
+                                               FontSize="12"
+                                               TextColor="{StaticResource TextSecondary}" />
+                                    </VerticalStackLayout>
+                                    
+                                    <Border Grid.Column="1"
+                                            Padding="10,5"
+                                            VerticalOptions="Center">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="12" />
+                                        </Border.StrokeShape>
+                                        <Border.BackgroundColor>
+                                            <Binding Path="Status" Converter="{StaticResource StatusToColorConverter}" />
+                                        </Border.BackgroundColor>
+                                        <!-- Using a lighter opacity for background would be better but simple color for now -->
+                                        <Label FontSize="12"
+                                               TextColor="{StaticResource White}"
+                                               HorizontalOptions="Center">
+                                            <Label.Text>
+                                                <Binding Path="Status" Converter="{StaticResource StatusToTextConverter}" />
+                                            </Label.Text>
+                                        </Label>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:campusasset.ViewModels"
+             xmlns:models="clr-namespace:campusasset.Models"
+             xmlns:converters="clr-namespace:campusasset.Converters"
+             x:Class="campusasset.Views.AdminDashboardPage"
+             x:DataType="viewmodels:AdminDashboardViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Gray100}">
+
+    <ContentPage.Resources>
+        <converters:StatusToColorConverter x:Key="StatusToColorConverter" />
+        <converters:StatusToTextConverter x:Key="StatusToTextConverter" />
+        <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+        
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Padding="20" BackgroundColor="{StaticResource White}">
+            <ImageButton Grid.Column="0"
+                         Source="icon_back.png"
+                         WidthRequest="24"
+                         HeightRequest="24"
+                         HorizontalOptions="Start"
+                         VerticalOptions="Center"
+                         Clicked="OnBackClicked">
+                <ImageButton.Source>
+                    <FontImageSource Glyph="&#x2190;" FontFamily="OpenSansRegular" Color="{StaticResource Black}" Size="24" />
+                </ImageButton.Source>
+            </ImageButton>
+            <Label Grid.Column="1"
+                   Text="Admin Dashboard"
+                   FontFamily="OpenSansSemibold"
+                   FontSize="18"
+                   TextColor="{StaticResource Black}"
+                   VerticalOptions="Center"
+                   Margin="15,0,0,0" />
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="20" Padding="20">
+                
+                <!-- Stats Cards -->
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                    <!-- Total Reports -->
+                    <Border Grid.Column="0" Stroke="{StaticResource Gray200}" StrokeThickness="1" Padding="10" BackgroundColor="{StaticResource White}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Total Reports" FontSize="10" TextColor="{StaticResource TextSecondary}" />
+                            <Label Text="{Binding TotalReportsCount}" FontSize="20" TextColor="{StaticResource Black}" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <!-- Pending -->
+                    <Border Grid.Column="1" Stroke="{StaticResource Gray200}" StrokeThickness="1" Padding="10" BackgroundColor="{StaticResource White}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Pending" FontSize="10" TextColor="{StaticResource TextSecondary}" />
+                            <Label Text="{Binding PendingCount}" FontSize="20" TextColor="{StaticResource StatusPending}" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <!-- In Progress -->
+                    <Border Grid.Column="2" Stroke="{StaticResource Gray200}" StrokeThickness="1" Padding="10" BackgroundColor="{StaticResource White}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="In Progress" FontSize="10" TextColor="{StaticResource TextSecondary}" />
+                            <Label Text="{Binding InProgressCount}" FontSize="20" TextColor="{StaticResource StatusInProgress}" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <!-- Completed -->
+                    <Border Grid.Column="3" Stroke="{StaticResource Gray200}" StrokeThickness="1" Padding="10" BackgroundColor="{StaticResource White}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Completed" FontSize="10" TextColor="{StaticResource TextSecondary}" />
+                            <Label Text="{Binding CompletedCount}" FontSize="20" TextColor="{StaticResource StatusCompleted}" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Filter Tabs -->
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                    <HorizontalStackLayout Spacing="10">
+                        <Button Text="All" CornerRadius="20" HeightRequest="40" FontSize="12" FontFamily="OpenSansSemibold"
+                                BackgroundColor="{Binding SelectedFilter, Converter={StaticResource StringNotEmptyConverter}}" 
+                                Command="{Binding FilterCommand}" CommandParameter="All">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedFilter}" Value="All">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource White}" />
+                                    <Setter Property="TextColor" Value="{StaticResource Black}" />
+                                    <Setter Property="BorderColor" Value="{StaticResource Gray200}" />
+                                    <Setter Property="BorderWidth" Value="1" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedFilter}" Value="All">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource White}" /> 
+                                    <!-- Logic for selected state styling is complex in pure XAML without a converter for comparison. 
+                                         Simplifying: Just use buttons for now, maybe visual state manager later. 
+                                         Let's stick to simple buttons. -->
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <!-- Simplified Filter Buttons for now -->
+                        <Button Text="All" Command="{Binding FilterCommand}" CommandParameter="All" 
+                                BackgroundColor="{StaticResource White}" TextColor="{StaticResource Black}" BorderColor="{StaticResource Gray200}" BorderWidth="1" CornerRadius="20" HeightRequest="35" FontSize="12" Padding="20,0" />
+                        <Button Text="Pending" Command="{Binding FilterCommand}" CommandParameter="Pending" 
+                                BackgroundColor="{StaticResource White}" TextColor="{StaticResource Black}" BorderColor="{StaticResource Gray200}" BorderWidth="1" CornerRadius="20" HeightRequest="35" FontSize="12" Padding="20,0" />
+                        <Button Text="In Progress" Command="{Binding FilterCommand}" CommandParameter="In Progress" 
+                                BackgroundColor="{StaticResource White}" TextColor="{StaticResource Black}" BorderColor="{StaticResource Gray200}" BorderWidth="1" CornerRadius="20" HeightRequest="35" FontSize="12" Padding="20,0" />
+                        <Button Text="Completed" Command="{Binding FilterCommand}" CommandParameter="Completed" 
+                                BackgroundColor="{StaticResource White}" TextColor="{StaticResource Black}" BorderColor="{StaticResource Gray200}" BorderWidth="1" CornerRadius="20" HeightRequest="35" FontSize="12" Padding="20,0" />
+                    </HorizontalStackLayout>
+                </ScrollView>
+
+                <!-- Reports List -->
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding FilteredReports}" Spacing="15">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:Report">
+                            <Border BackgroundColor="{StaticResource White}" Stroke="{StaticResource Gray200}" StrokeThickness="1" Padding="15">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                                <VerticalStackLayout Spacing="10">
+                                    
+                                    <!-- Header: Title and Status -->
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Grid.Column="0" Text="{Binding AssetName}" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource Black}" />
+                                        <Border Grid.Column="1" Padding="8,4" StrokeShape="RoundRectangle 4">
+                                            <Border.BackgroundColor>
+                                                <Binding Path="Status" Converter="{StaticResource StatusToColorConverter}" />
+                                            </Border.BackgroundColor>
+                                            <Label FontSize="10" TextColor="{StaticResource White}" FontFamily="OpenSansSemibold">
+                                                <Label.Text>
+                                                    <Binding Path="Status" Converter="{StaticResource StatusToTextConverter}" />
+                                                </Label.Text>
+                                            </Label>
+                                        </Border>
+                                    </Grid>
+
+                                    <!-- Subtitle: Type and Reporter -->
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding AssetType}" FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                                        <HorizontalStackLayout Spacing="5">
+                                            <Label Text="👤" FontSize="12" />
+                                            <Label Text="{Binding ReportedByName}" FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+
+                                    <!-- Description -->
+                                    <Label Text="{Binding Description}" FontSize="14" TextColor="{StaticResource Black}" />
+
+                                    <!-- Location and Date -->
+                                    <VerticalStackLayout Spacing="5">
+                                        <HorizontalStackLayout Spacing="5">
+                                            <Label Text="📍" FontSize="12" />
+                                            <Label Text="{Binding Location}" FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout Spacing="15">
+                                            <HorizontalStackLayout Spacing="5">
+                                                <Label Text="📅" FontSize="12" />
+                                                <Label Text="{Binding ReportedDate, StringFormat='{0:MMM d, yyyy}'}" FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                                            </HorizontalStackLayout>
+                                            <HorizontalStackLayout Spacing="5">
+                                                <Label Text="🕐" FontSize="12" />
+                                                <Label Text="{Binding ReportedDate, StringFormat='{0:h:mm tt}'}" FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                                            </HorizontalStackLayout>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+
+                                    <!-- Image -->
+                                    <Image Source="{Binding ImagePath}" Aspect="AspectFill" HeightRequest="100" WidthRequest="100" HorizontalOptions="Start">
+                                        <Image.Clip>
+                                            <RoundRectangleGeometry CornerRadius="8" Rect="0,0,100,100" />
+                                        </Image.Clip>
+                                    </Image>
+
+                                    <!-- Action Button -->
+                                    <Button Text="Start Work"
+                                            BackgroundColor="{StaticResource PrimaryOrange}"
+                                            TextColor="{StaticResource White}"
+                                            CornerRadius="8"
+                                            HeightRequest="40"
+                                            FontSize="14"
+                                            FontFamily="OpenSansSemibold"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:AdminDashboardViewModel}}, Path=UpdateStatusCommand}"
+                                            CommandParameter="{Binding .}">
+                                        <Button.Triggers>
+                                            <DataTrigger TargetType="Button" Binding="{Binding Status}" Value="InProgress">
+                                                <Setter Property="Text" Value="Mark as Completed" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Button" Binding="{Binding Status}" Value="Completed">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                        </Button.Triggers>
+                                    </Button>
+
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
