@@ -41,7 +41,7 @@
                 
                 <!-- Logout Icon -->
                 <ImageButton Grid.Column="2"
-                             Source="dotnet_bot.png" 
+                             Source="logout.png" 
                              WidthRequest="24"
                              HeightRequest="24"
                              Command="{Binding SignOutCommand}"

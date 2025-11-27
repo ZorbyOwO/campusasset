@@ -36,7 +36,7 @@
             <Label Text="Report and track campus maintenance issues"
                    FontFamily="OpenSansRegular"
                    FontSize="11"
-                   TextColor="{StaticResource TextSecondary}"
+                   TextColor="{StaticResource Black}"
                    HorizontalOptions="Center"
                    Margin="0,0,0,30" />
 
@@ -55,7 +55,7 @@
                                Grid.Column="0"
                                FontFamily="OpenSansRegular"
                                FontSize="16"
-                               TextColor="{StaticResource TextSecondary}"
+                               TextColor="{StaticResource Black}"
                                HorizontalOptions="Center"
                                Padding="0,0,0,8">
                             <Label.GestureRecognizers>
@@ -90,7 +90,7 @@
                         <Label Text="Register as a new user"
                                FontFamily="OpenSansRegular"
                                FontSize="12"
-                               TextColor="{StaticResource TextSecondary}" />
+                               TextColor="{StaticResource Black}" />
                     </VerticalStackLayout>
 
                     <!-- Full Name Input -->
@@ -102,6 +102,7 @@
                         <Border Style="{StaticResource InputFrame}">
                             <Entry Text="{Binding FullName}"
                                    Placeholder="Enter your full name"
+                                   PlaceholderColor="{StaticResource Black}"
                                    TextColor="{StaticResource Black}"
                                    ReturnType="Next" />
                         </Border>
@@ -116,6 +117,7 @@
                         <Border Style="{StaticResource InputFrame}">
                             <Entry Text="{Binding Email}"
                                    Placeholder="Enter your email"
+                                   PlaceholderColor="{StaticResource Black}"
                                    Keyboard="Email"
                                    TextColor="{StaticResource Black}"
                                    ReturnType="Next" />
@@ -131,6 +133,7 @@
                         <Border Style="{StaticResource InputFrame}">
                             <Entry Text="{Binding Password}"
                                    Placeholder="Enter your password"
+                                   PlaceholderColor="{StaticResource Black}"
                                    IsPassword="True"
                                    TextColor="{StaticResource Black}"
                                    ReturnType="Next" />
@@ -147,7 +150,8 @@
                             <Picker ItemsSource="{Binding Roles}"
                                     SelectedIndex="0"
                                     FontFamily="OpenSansRegular"
-                                    FontSize="14" />
+                                    FontSize="14"
+                                    TextColor="{StaticResource Black}" />
                         </Border>
                     </VerticalStackLayout>
 
