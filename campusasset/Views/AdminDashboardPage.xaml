@@ -81,33 +81,93 @@
                 <!-- Filter Tabs -->
                 <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
                     <HorizontalStackLayout Spacing="10">
-                        <Button Text="All" CornerRadius="20" HeightRequest="40" FontSize="12" FontFamily="OpenSansSemibold"
-                                BackgroundColor="{Binding SelectedFilter, Converter={StaticResource StringNotEmptyConverter}}" 
-                                Command="{Binding FilterCommand}" CommandParameter="All">
+                        <!-- All Button -->
+                        <Button Text="All" 
+                                CornerRadius="20" 
+                                HeightRequest="40" 
+                                FontSize="12" 
+                                FontFamily="OpenSansSemibold"
+                                Command="{Binding FilterCommand}" 
+                                CommandParameter="All"
+                                BackgroundColor="{StaticResource White}"
+                                TextColor="{StaticResource Black}"
+                                BorderColor="{StaticResource Gray200}"
+                                BorderWidth="1"
+                                Padding="20,0">
                             <Button.Triggers>
                                 <DataTrigger TargetType="Button" Binding="{Binding SelectedFilter}" Value="All">
-                                    <Setter Property="BackgroundColor" Value="{StaticResource White}" />
-                                    <Setter Property="TextColor" Value="{StaticResource Black}" />
-                                    <Setter Property="BorderColor" Value="{StaticResource Gray200}" />
-                                    <Setter Property="BorderWidth" Value="1" />
-                                </DataTrigger>
-                                <DataTrigger TargetType="Button" Binding="{Binding SelectedFilter}" Value="All">
-                                    <Setter Property="BackgroundColor" Value="{StaticResource White}" /> 
-                                    <!-- Logic for selected state styling is complex in pure XAML without a converter for comparison. 
-                                         Simplifying: Just use buttons for now, maybe visual state manager later. 
-                                         Let's stick to simple buttons. -->
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Black}" />
+                                    <Setter Property="TextColor" Value="{StaticResource White}" />
+                                    <Setter Property="BorderColor" Value="{StaticResource Black}" />
                                 </DataTrigger>
                             </Button.Triggers>
                         </Button>
-                        <!-- Simplified Filter Buttons for now -->
-                        <Button Text="All" Command="{Binding FilterCommand}" CommandParameter="All" 
-                                BackgroundColor="{StaticResource White}" TextColor="{StaticResource Black}" BorderColor="{StaticResource Gray200}" BorderWidth="1" CornerRadius="20" HeightRequest="35" FontSize="12" Padding="20,0" />
-                        <Button Text="Pending" Command="{Binding FilterCommand}" CommandParameter="Pending" 
-                                BackgroundColor="{StaticResource White}" TextColor="{StaticResource Black}" BorderColor="{StaticResource Gray200}" BorderWidth="1" CornerRadius="20" HeightRequest="35" FontSize="12" Padding="20,0" />
-                        <Button Text="In Progress" Command="{Binding FilterCommand}" CommandParameter="In Progress" 
-                                BackgroundColor="{StaticResource White}" TextColor="{StaticResource Black}" BorderColor="{StaticResource Gray200}" BorderWidth="1" CornerRadius="20" HeightRequest="35" FontSize="12" Padding="20,0" />
-                        <Button Text="Completed" Command="{Binding FilterCommand}" CommandParameter="Completed" 
-                                BackgroundColor="{StaticResource White}" TextColor="{StaticResource Black}" BorderColor="{StaticResource Gray200}" BorderWidth="1" CornerRadius="20" HeightRequest="35" FontSize="12" Padding="20,0" />
+
+                        <!-- Pending Button -->
+                        <Button Text="Pending" 
+                                CornerRadius="20" 
+                                HeightRequest="40" 
+                                FontSize="12" 
+                                FontFamily="OpenSansSemibold"
+                                Command="{Binding FilterCommand}" 
+                                CommandParameter="Pending"
+                                BackgroundColor="{StaticResource White}"
+                                TextColor="{StaticResource Black}"
+                                BorderColor="{StaticResource Gray200}"
+                                BorderWidth="1"
+                                Padding="20,0">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedFilter}" Value="Pending">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Black}" />
+                                    <Setter Property="TextColor" Value="{StaticResource White}" />
+                                    <Setter Property="BorderColor" Value="{StaticResource Black}" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <!-- In Progress Button -->
+                        <Button Text="In Progress" 
+                                CornerRadius="20" 
+                                HeightRequest="40" 
+                                FontSize="12" 
+                                FontFamily="OpenSansSemibold"
+                                Command="{Binding FilterCommand}" 
+                                CommandParameter="In Progress"
+                                BackgroundColor="{StaticResource White}"
+                                TextColor="{StaticResource Black}"
+                                BorderColor="{StaticResource Gray200}"
+                                BorderWidth="1"
+                                Padding="20,0">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedFilter}" Value="In Progress">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Black}" />
+                                    <Setter Property="TextColor" Value="{StaticResource White}" />
+                                    <Setter Property="BorderColor" Value="{StaticResource Black}" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+
+                        <!-- Completed Button -->
+                        <Button Text="Completed" 
+                                CornerRadius="20" 
+                                HeightRequest="40" 
+                                FontSize="12" 
+                                FontFamily="OpenSansSemibold"
+                                Command="{Binding FilterCommand}" 
+                                CommandParameter="Completed"
+                                BackgroundColor="{StaticResource White}"
+                                TextColor="{StaticResource Black}"
+                                BorderColor="{StaticResource Gray200}"
+                                BorderWidth="1"
+                                Padding="20,0">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedFilter}" Value="Completed">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource Black}" />
+                                    <Setter Property="TextColor" Value="{StaticResource White}" />
+                                    <Setter Property="BorderColor" Value="{StaticResource Black}" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
                     </HorizontalStackLayout>
                 </ScrollView>
 

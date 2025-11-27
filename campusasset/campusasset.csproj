@@ -42,8 +42,9 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<!-- App Icon -->
-		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
+		<!-- App Icon: use SVG for non-Android, use campusasset_applogo.png for Android APK -->
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" Condition="'$(TargetFramework)' != 'net9.0-android'" />
+		<MauiIcon Include="Resources\Images\campusasset_applogo.png" Color="#512BD4" Condition="'$(TargetFramework)' == 'net9.0-android'" />
 
 		<!-- Splash Screen -->
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
@@ -52,6 +53,7 @@
 		<MauiImage Include="Resources\Images\*" />
 		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
 		<MauiImage Update="Resources\Images\logout.png" Resize="True" BaseSize="24,24" />
+		<MauiImage Update="Resources\Images\campusasset_applogo.png" Resize="True" BaseSize="80,80" />
 		
 		<!-- Custom Fonts -->
 		<MauiFont Include="Resources\Fonts\*" />

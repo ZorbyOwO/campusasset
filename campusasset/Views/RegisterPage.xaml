@@ -11,20 +11,12 @@
         <VerticalStackLayout Spacing="0" Padding="20" VerticalOptions="Center">
             
             <!-- Logo and Title -->
-            <Border BackgroundColor="{StaticResource PrimaryOrange}"
-                    WidthRequest="80"
-                    HeightRequest="80"
-                    StrokeThickness="0"
-                    HorizontalOptions="Center"
-                    Margin="0,0,0,15">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="12" />
-                </Border.StrokeShape>
-                <Label Text="📋"
-                       FontSize="40"
-                       HorizontalOptions="Center"
-                       VerticalOptions="Center" />
-            </Border>
+            <Image Source="campusasset_applogo.png"
+                   WidthRequest="80"
+                   HeightRequest="80"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,15"
+                   Aspect="AspectFit" />
 
             <Label Text="CAMPUS ASSET REPORTER"
                    FontFamily="OpenSansSemibold"
